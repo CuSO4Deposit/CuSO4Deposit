@@ -1,1 +1,1 @@
-[![wakatime](https://github-readme-stats-six-blond-42.vercel.app/api/wakatime-terminal?username=CuSO4D&api_domain=wakapi.depoze.xyz)](https://github-readme-stats-six-blond-42.vercel.app/api/wakatime-terminal?username=CuSO4D&api_domain=wakapi.depoze.xyz&recent_days=14)
+[![wakatime](https://raw.githubusercontent.com/CuSO4Deposit/CuSO4Deposit/wakatime/assets/wakatime.svg)](https://raw.githubusercontent.com/CuSO4Deposit/CuSO4Deposit/wakatime/assets/wakatime.svg)

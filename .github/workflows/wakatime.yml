@@ -1,0 +1,37 @@
+name: Update WakaTime card
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch card
+        run: |
+          set -euo pipefail
+          url='https://github-readme-stats-six-blond-42.vercel.app/api/wakatime-terminal?username=CuSO4D&api_domain=wakapi.depoze.xyz&recent_days=14'
+          curl -fsS --max-time 20 "$url" -o /tmp/wakatime.svg
+          grep -q '<svg' /tmp/wakatime.svg
+          mkdir -p assets
+          cp /tmp/wakatime.svg assets/wakatime.svg
+
+      - name: Publish to wakatime branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan wakatime-render
+          git rm -rf .
+          mkdir -p assets
+          cp /tmp/wakatime.svg assets/wakatime.svg
+          git add assets/wakatime.svg
+          git commit -m "chore: update wakatime card"
+          git push --force origin wakatime-render:wakatime
