@@ -9,32 +9,33 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-
       - name: Fetch card
         run: |
           set -euo pipefail
+          mkdir -p _site
           url='https://github-readme-stats-six-blond-42.vercel.app/api/wakatime-terminal?username=CuSO4D&api_domain=wakapi.depoze.xyz&recent_days=14'
           curl -fsS --max-time 20 "$url" -o /tmp/wakatime.svg
           grep -q '<svg' /tmp/wakatime.svg
-          mkdir -p assets
-          cp /tmp/wakatime.svg assets/wakatime.svg
+          cp /tmp/wakatime.svg _site/wakatime.svg
 
-      - name: Publish to wakatime branch
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan wakatime-render
-          git rm -rf .
-          mkdir -p assets
-          cp /tmp/wakatime.svg assets/wakatime.svg
-          git add assets/wakatime.svg
-          git commit -m "chore: update wakatime card"
-          git push --force origin wakatime-render:wakatime
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

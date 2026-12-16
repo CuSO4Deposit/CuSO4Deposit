@@ -1,1 +1,1 @@
-[![wakatime](https://raw.githubusercontent.com/CuSO4Deposit/CuSO4Deposit/wakatime/assets/wakatime.svg)](https://raw.githubusercontent.com/CuSO4Deposit/CuSO4Deposit/wakatime/assets/wakatime.svg)
+[![wakatime](https://cuso4deposit.github.io/CuSO4Deposit/wakatime.svg)](https://cuso4deposit.github.io/CuSO4Deposit/wakatime.svg)
